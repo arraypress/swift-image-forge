@@ -304,6 +304,25 @@ Measured on an M3 Max (release build, GPU shared with another job): 10 stock pho
 masonry 1920×2400 — **0.74 s** with `.fit`, **4.5 s** with `.fill` (about 0.4 s a photo
 for the detectors), **31 s** the first time Vision loads its models.
 
+## Contact sheets (0.8)
+
+```swift
+let sheet = try ImageForge.contactSheet(stills.map { SheetTile(image: $0.image, label: $0.time) },
+                                        spec: SheetSpec(columns: 4, cellWidth: 400))
+```
+
+Many stills as one labelled picture, for a person — or an agent handing something to
+one — to look at instead of twenty files: the frames a render will produce, the
+people a scan found (`redact`'s preview and people sheets). Every tile is drawn
+**whole** inside its cell, centred, never cropped, with its label underneath; cells
+take the first tile's shape unless `cellAspect` says otherwise; fewer tiles than
+`columns` make a narrower sheet. Dark background by default — stills are usually
+lighter than the page.
+
+- Tested: exact gaps, no cell overlapping another or its label, no label band when no
+  tile has a label, and a red-over-blue tile read back pixel by pixel the right way up.
+- Measured: 16 tiles at 960 px into a 4×4 sheet in **3.8 ms** (M3 Max, release).
+
 ## What this library does not do
 
 Colour and tone — with one exception, `.cleanDocument`, which evens out a
