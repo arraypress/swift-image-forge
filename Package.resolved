@@ -2,12 +2,21 @@
   "originHash" : "eb5b9c90a37ef0d6390bc9582fe91c2c838d068cdceab71b05137d97ffce838f",
   "pins" : [
     {
+      "identity" : "swift-recipe-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/arraypress/swift-recipe-kit.git",
+      "state" : {
+        "revision" : "602320faf22a10f49d72a91c7f515df9fd854298",
+        "version" : "0.3.1"
+      }
+    },
+    {
       "identity" : "swift-video-grade",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/arraypress/swift-video-grade.git",
       "state" : {
-        "revision" : "9275893d05b60348d60bddd2d99787aa4a778870",
-        "version" : "0.2.2"
+        "revision" : "b70442d130fac29aedbc295273d210b5c3c3c688",
+        "version" : "0.3.0"
       }
     }
   ],
